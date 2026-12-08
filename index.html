@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Narmada – Jabalpur's Lifeline</title>
+  <meta
+    name="description"
+    content="A citizen-led movement uniting Jabalpur's youth, families, and devotees to protect Maa Narmada and keep our ghats plastic-free, pollution-free, and thriving."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("narmada-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Skip to content link for accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.5" opacity="0.28" />
+            <path
+              d="M7 18.5C10.5 14.5 14.5 14.5 18 18.5C21.5 22.5 25.5 22.5 29 18.5C30.8 16.5 32.1 16 33.5 16.2"
+              stroke="#2EC4B6"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M6.5 24.5C10 20.5 14 20.5 17.5 24.5C21 28.5 25 28.5 28.5 24.5C30.4 22.4 31.8 21.8 33.5 22.1"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="20" cy="11" r="2.2" fill="#E36414" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Project Narmada</span>
+          <span class="brand-divider">|</span>
+          <span class="brand-city" data-i18n="nav.city">Jabalpur</span>
+        </span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#crisis" class="nav-link" data-i18n="nav.crisis">The Crisis</a>
+        <a href="#ghats" class="nav-link" data-i18n="nav.ghats">Jabalpur Ghats</a>
+        <a href="#action-guide" class="nav-link" data-i18n="nav.help">How You Can Help</a>
+        <a href="#drives" class="nav-link" data-i18n="nav.drives">Upcoming Drives</a>
+        <a href="#pledge" class="nav-link nav-link-cta" data-i18n="nav.pledge">Take the Pledge</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark and light mode"
+          aria-pressed="false"
+          title="Switch theme"
+        >
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2.5V5M12 19V21.5M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2.5 12H5M19 12H21.5M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language between English and Hindi"
+          aria-pressed="false"
+        >
+          <span class="lang-pill active" data-lang="en">English</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill" data-lang="hi">हिंदी</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img
+          src="assets/hero-narmada.jpg"
+          alt="Serene Maa Narmada River flowing between the white marble cliffs of Bhedaghat with glowing evening Aarti diyas at Gwarighat"
+          class="hero-img"
+        />
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge" data-reveal>
+          <span class="diya-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Citizen-Led River Conservation · Jabalpur, MP</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="hero.headline" data-reveal>
+          Maa Narmada Sustains Jabalpur. Now It’s Our Turn to Protect Her.
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subheadline" data-reveal>
+          A citizen-led movement uniting Jabalpur's youth, families, and devotees to keep our ghats plastic-free, pollution-free, and thriving.
+        </p>
+
+        <div class="hero-cta-group" data-reveal>
+          <a href="#pledge" class="btn btn-primary">
+            <span data-i18n="hero.ctaPledge">Take the Narmada Pledge</span>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-secondary open-volunteer-modal">
+            <span data-i18n="hero.ctaDrive">Join Weekend Ghat Drive</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Impact Counter Bar -->
+      <div class="impact-bar-wrapper">
+        <div class="container">
+          <div class="impact-bar" role="region" aria-label="Live community impact metrics">
+            <div class="impact-stat">
+              <span class="impact-value" id="hero-pledge-count">12,400+</span>
+              <span class="impact-label" data-i18n="stats.pledged">Citizens Pledged</span>
+            </div>
+            <div class="impact-divider" aria-hidden="true"></div>
+            <div class="impact-stat">
+              <span class="impact-value">18+ <span class="impact-unit" data-i18n="stats.tons">Tons</span></span>
+              <span class="impact-label" data-i18n="stats.plastic">Plastic Cleared</span>
+            </div>
+            <div class="impact-divider" aria-hidden="true"></div>
+            <div class="impact-stat">
+              <span class="impact-value">6</span>
+              <span class="impact-label" data-i18n="stats.ghats">Ghats Adopted</span>
+            </div>
+            <div class="impact-divider" aria-hidden="true"></div>
+            <div class="impact-stat">
+              <span class="impact-value">45+</span>
+              <span class="impact-label" data-i18n="stats.drives">Clean-Up Drives</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Why Jabalpur Needs to Act Now -->
+    <section class="section section-crisis" id="crisis">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-i18n="crisis.eyebrow">The Crisis</span>
+          <h2 class="section-title" data-i18n="crisis.title">Why Jabalpur Needs to Act Now</h2>
+          <p class="section-subtitle" data-i18n="crisis.subtitle">
+            From morning water supply to sacred evening Aarti, Jabalpur breathes with Maa Narmada. Understanding the three biggest threats at our ghats is the first step toward lasting change.
+          </p>
+        </div>
+
+        <div class="threat-grid">
+          <!-- Threat Card 1 -->
+          <article class="threat-card is-active" data-threat="plastic" tabindex="0" data-reveal>
+            <div class="threat-card-top">
+              <div class="threat-icon threat-icon-marigold" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M11 6H21L23 11V25C23 26.1 22.1 27 21 27H11C9.9 27 9 26.1 9 25V11L11 6Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M12 6V4.5C12 3.7 12.7 3 13.5 3H18.5C19.3 3 20 3.7 20 4.5V6" stroke="currentColor" stroke-width="2" />
+                  <path d="M13 15L19 21M19 15L13 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="threat-num">01</span>
+            </div>
+            <h3 class="threat-title" data-i18n="crisis.c1Title">Single-Use Plastics at Ghats</h3>
+            <p class="threat-desc" data-i18n="crisis.c1Desc">
+              Polythene bags, wrappers, and cups left behind after picnics and daily visits.
+            </p>
+            <div class="threat-detail">
+              <div class="threat-detail-pill" data-i18n="crisis.c1Stat">High impact during weekends &amp; Amavasya</div>
+              <p class="threat-detail-text" data-i18n="crisis.c1Detail">
+                Thin carry bags and disposable thermocol cups blow directly into the river current, breaking into microplastics that enter Jabalpur's drinking water intake and choke fish habitats.
+              </p>
+            </div>
+            <button type="button" class="threat-toggle-btn" aria-expanded="true">
+              <span data-i18n="crisis.inspect">Explore Jabalpur Impact</span>
+            </button>
+          </article>
+
+          <!-- Threat Card 2 -->
+          <article class="threat-card" data-threat="worship" tabindex="0" data-reveal>
+            <div class="threat-card-top">
+              <div class="threat-icon threat-icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 5C19.5 9 22 12.2 22 15.5C22 18.8 19.3 21.5 16 21.5C12.7 21.5 10 18.8 10 15.5C10 12.2 12.5 9 16 5Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M7 22C9.5 24.5 12.6 26 16 26C19.4 26 22.5 24.5 25 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="16" cy="15.5" r="2" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="threat-num">02</span>
+            </div>
+            <h3 class="threat-title" data-i18n="crisis.c2Title">Non-Biodegradable Worship Waste</h3>
+            <p class="threat-desc" data-i18n="crisis.c2Desc">
+              Synthetic flowers, plaster-of-Paris (PoP) idols, and plastic packets immersed during festivals.
+            </p>
+            <div class="threat-detail">
+              <div class="threat-detail-pill" data-i18n="crisis.c2Stat">Spikes post Ganeshotsav &amp; Navratri</div>
+              <p class="threat-detail-text" data-i18n="crisis.c2Detail">
+                Chemical paints with heavy metals and non-dissolving PoP settle on the riverbed, depleting dissolved oxygen, while polythene-wrapped offerings stay trapped along ghat steps.
+              </p>
+            </div>
+            <button type="button" class="threat-toggle-btn" aria-expanded="false">
+              <span data-i18n="crisis.inspect">Explore Jabalpur Impact</span>
+            </button>
+          </article>
+
+          <!-- Threat Card 3 -->
+          <article class="threat-card" data-threat="runoff" tabindex="0" data-reveal>
+            <div class="threat-card-top">
+              <div class="threat-icon threat-icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M6 12H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M9 12V18C9 21.3 11.7 24 15 24H17C20.3 24 23 21.3 23 18V12" stroke="currentColor" stroke-width="2" />
+                  <path d="M12 7L14 9M20 7L18 9M16 5V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M6 27C9 25.5 12 25.5 15 27C18 28.5 21 28.5 26 27" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="threat-num">03</span>
+            </div>
+            <h3 class="threat-title" data-i18n="crisis.c3Title">Untreated Runoff &amp; Litter</h3>
+            <p class="threat-desc" data-i18n="crisis.c3Desc">
+              Drain waste and soap/detergent washing near riverbanks harming aquatic life.
+            </p>
+            <div class="threat-detail">
+              <div class="threat-detail-pill" data-i18n="crisis.c3Stat">Continuous riverbank stressor</div>
+              <p class="threat-detail-text" data-i18n="crisis.c3Detail">
+                Phosphate-rich detergents and open nullah runoff trigger algal blooms in calmer stretches of the Narmada, suffocating native mahseer and freshwater turtles.
+              </p>
+            </div>
+            <button type="button" class="threat-toggle-btn" aria-expanded="false">
+              <span data-i18n="crisis.inspect">Explore Jabalpur Impact</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Jabalpur Ghat Tracker -->
+    <section class="section section-ghats" id="ghats">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-i18n="ghats.eyebrow">Know Your Ghats</span>
+          <h2 class="section-title" data-i18n="ghats.title">Interactive Jabalpur Ghat Tracker</h2>
+          <p class="section-subtitle" data-i18n="ghats.subtitle">
+            Every stretch of the Narmada around Jabalpur has a unique heritage and distinct environmental pressure. Select a river spot below to inspect its local reality.
+          </p>
+        </div>
+
+        <div class="ghat-tracker" data-reveal>
+          <div class="ghat-tabs" role="tablist" aria-label="Jabalpur river spots">
+            <button type="button" class="ghat-tab is-active" role="tab" aria-selected="true" data-ghat="gwarighat">
+              <span class="ghat-tab-name">Gwarighat</span>
+              <span class="ghat-tab-tag" data-i18n="ghats.t1Tag">Sacred Aarti Hub</span>
+            </button>
+            <button type="button" class="ghat-tab" role="tab" aria-selected="false" data-ghat="bhedaghat">
+              <span class="ghat-tab-name">Bhedaghat &amp; Dhuandhar</span>
+              <span class="ghat-tab-tag" data-i18n="ghats.t2Tag">Marble Gorge</span>
+            </button>
+            <button type="button" class="ghat-tab" role="tab" aria-selected="false" data-ghat="tilwara">
+              <span class="ghat-tab-name">Tilwara Ghat</span>
+              <span class="ghat-tab-tag" data-i18n="ghats.t3Tag">Historic Freedom Site</span>
+            </button>
+            <button type="button" class="ghat-tab" role="tab" aria-selected="false" data-ghat="lamheta">
+              <span class="ghat-tab-name">Lamhetaghat</span>
+              <span class="ghat-tab-tag" data-i18n="ghats.t4Tag">Geo-Heritage Bank</span>
+            </button>
+            <button type="button" class="ghat-tab" role="tab" aria-selected="false" data-ghat="bargi">
+              <span class="ghat-tab-name">Bargi Dam</span>
+              <span class="ghat-tab-tag" data-i18n="ghats.t5Tag">Lifeline Reservoir</span>
+            </button>
+          </div>
+
+          <div class="ghat-panel" id="ghat-panel" role="tabpanel" aria-live="polite">
+            <div class="ghat-visual-banner" id="ghat-visual-banner">
+              <div class="ghat-banner-meta">
+                <span class="ghat-status-badge" id="ghat-status-badge">High Footfall · Adopted Ghat</span>
+                <span class="ghat-coords" id="ghat-coords">23.1095° N, 79.9277° E</span>
+              </div>
+              <h3 class="ghat-panel-title" id="ghat-panel-title">Gwarighat</h3>
+              <p class="ghat-panel-tagline" id="ghat-panel-tagline">
+                Spiritual heart of Jabalpur, hosting daily Sandhya Narmada Aarti and thousands of devotees.
+              </p>
+              <!-- Decorative river contour SVG -->
+              <svg class="ghat-wave-art" viewBox="0 0 600 120" fill="none" aria-hidden="true">
+                <path d="M0 72C90 35 180 105 270 68C360 31 450 98 600 56V120H0V72Z" fill="rgba(46, 196, 182, 0.16)" />
+                <path d="M0 90C110 58 210 112 330 82C450 52 520 96 600 76V120H0V90Z" fill="rgba(250, 248, 245, 0.08)" />
+              </svg>
+            </div>
+
+            <div class="ghat-details-grid">
+              <div class="ghat-detail-box">
+                <div class="ghat-detail-head">
+                  <span class="detail-icon detail-icon-teal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.3L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  </span>
+                  <h4 data-i18n="ghats.sigLabel">Cultural &amp; Ecological Significance</h4>
+                </div>
+                <p id="ghat-significance">
+                  Center of Jabalpur's spiritual life and Parikrama pilgrimage route, supporting riverine fish sanctuaries and evening Aarti traditions.
+                </p>
+              </div>
+
+              <div class="ghat-detail-box">
+                <div class="ghat-detail-head">
+                  <span class="detail-icon detail-icon-marigold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 9V13M12 17H12.01M10.3 3.9L2.2 18C1.5 19.2 2.4 20.7 3.8 20.7H20.2C21.6 20.7 22.5 19.2 21.8 18L13.7 3.9C13 2.7 11 2.7 10.3 3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <h4 data-i18n="ghats.chalLabel">Primary Pollution Challenge</h4>
+                </div>
+                <p id="ghat-challenge">
+                  Heavy accumulation of plastic diyas, polythene prasad bags, synthetic garlands, and soap use along crowded bathing steps.
+                </p>
+              </div>
+
+              <div class="ghat-detail-box ghat-detail-box-tip">
+                <div class="ghat-detail-head">
+                  <span class="detail-icon detail-icon-cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <h4 data-i18n="ghats.tipLabel">Local Citizen Action Tip</h4>
+                </div>
+                <p id="ghat-tip">
+                  Use leaf-bowl (dona) diyas for Aarti, drop garlands in the Nirmalya Kalash near the main steps, and join the Sunday 6:30 AM clean-up squad.
+                </p>
+              </div>
+            </div>
+
+            <div class="ghat-panel-footer">
+              <span class="ghat-focus-note" id="ghat-focus-note">
+                <strong>Adopt-a-Ghat Focus:</strong> Weekly Nirmalya composting &amp; plastic-free prasad stalls.
+              </span>
+              <button type="button" class="btn btn-sm btn-outline open-volunteer-modal" id="ghat-volunteer-btn" data-drive="Gwarighat Main Steps">
+                <span data-i18n="ghats.volunteerBtn">Volunteer at this Ghat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Citizen Action Guide (Do's & Don'ts) -->
+    <section class="section section-guide" id="action-guide">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-i18n="guide.eyebrow">How You Can Help</span>
+          <h2 class="section-title" data-i18n="guide.title">Do's &amp; Don'ts at the River</h2>
+          <p class="section-subtitle" data-i18n="guide.subtitle">
+            Small, mindful choices by every Jabalpur family protect kilometers of river water. Keep these simple habits on every ghat visit.
+          </p>
+        </div>
+
+        <div class="guide-grid">
+          <!-- Do's Column -->
+          <div class="guide-card guide-card-do" data-reveal>
+            <div class="guide-card-header">
+              <span class="guide-badge guide-badge-do" aria-hidden="true">✓</span>
+              <div>
+                <h3 class="guide-card-title" data-i18n="guide.doTitle">What To Do (Narmada Rakshak Habits)</h3>
+                <p class="guide-card-sub" data-i18n="guide.doSub">Mindful reverence that keeps the water pure</p>
+              </div>
+            </div>
+            <ul class="guide-list">
+              <li class="guide-item">
+                <span class="mark-check" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#12805C" fill-opacity="0.12"/><path d="M6.2 10.3L8.8 12.9L14 7.5" stroke="#12805C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.d1Title">Use clay / eco-friendly idols</strong>
+                  <p data-i18n="guide.d1Desc">Choose unpainted river-clay (shadu mitti) idols and perform symbolic home immersion whenever possible.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-check" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#12805C" fill-opacity="0.12"/><path d="M6.2 10.3L8.8 12.9L14 7.5" stroke="#12805C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.d2Title">Carry a cloth bag for prasad</strong>
+                  <p data-i18n="guide.d2Desc">Refuse thin polythene bags from vendors; bring reusable cloth thailis and steel bottles.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-check" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#12805C" fill-opacity="0.12"/><path d="M6.2 10.3L8.8 12.9L14 7.5" stroke="#12805C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.d3Title">Use designated Nirmalya Kalash bins</strong>
+                  <p data-i18n="guide.d3Desc">Deposit flowers, leaves, and puja offerings into Nirmalya Kalash bins so they are turned into organic compost.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-check" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#12805C" fill-opacity="0.12"/><path d="M6.2 10.3L8.8 12.9L14 7.5" stroke="#12805C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.d4Title">Float biodegradable leaf diyas only</strong>
+                  <p data-i18n="guide.d4Desc">Pick sun-dried clay or sal-leaf diyas without plastic bases, foil, or synthetic thermocol.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-check" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#12805C" fill-opacity="0.12"/><path d="M6.2 10.3L8.8 12.9L14 7.5" stroke="#12805C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.d5Title">Pack out every picnic wrapper</strong>
+                  <p data-i18n="guide.d5Desc">Leave Bhedaghat, Tilwara, and Bargi cleaner than you found them by taking all snack trash home.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Don'ts Column -->
+          <div class="guide-card guide-card-dont" data-reveal>
+            <div class="guide-card-header">
+              <span class="guide-badge guide-badge-dont" aria-hidden="true">✕</span>
+              <div>
+                <h3 class="guide-card-title" data-i18n="guide.dontTitle">What To Avoid (Harmful Practices)</h3>
+                <p class="guide-card-sub" data-i18n="guide.dontSub">Habits that silently choke our river ecosystem</p>
+              </div>
+            </div>
+            <ul class="guide-list">
+              <li class="guide-item">
+                <span class="mark-cross" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#C93B2B" fill-opacity="0.12"/><path d="M7 7L13 13M13 7L7 13" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.n1Title">Never immerse PoP or chemical-painted idols</strong>
+                  <p data-i18n="guide.n1Desc">Plaster of Paris does not dissolve easily and leaches toxic lead and chromium into the water.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-cross" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#C93B2B" fill-opacity="0.12"/><path d="M7 7L13 13M13 7L7 13" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.n2Title">Don't throw plastic-wrapped offerings in water</strong>
+                  <p data-i18n="guide.n2Desc">Even sacred items trapped inside polythene packets pollute the stream for decades.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-cross" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#C93B2B" fill-opacity="0.12"/><path d="M7 7L13 13M13 7L7 13" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.n3Title">Avoid soap, shampoo &amp; detergent on ghats</strong>
+                  <p data-i18n="guide.n3Desc">Chemical lather and laundry runoff directly into the river harms fish and degrades water quality.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-cross" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#C93B2B" fill-opacity="0.12"/><path d="M7 7L13 13M13 7L7 13" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.n4Title">Don't use single-use cups or thermocol plates</strong>
+                  <p data-i18n="guide.n4Desc">Avoid disposable cups for chai, water, or bhandaras near ghat steps; switch to kulhads or steel.</p>
+                </div>
+              </li>
+              <li class="guide-item">
+                <span class="mark-cross" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#C93B2B" fill-opacity="0.12"/><path d="M7 7L13 13M13 7L7 13" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="guide.n5Title">Never burn trash or dump debris on riverbanks</strong>
+                  <p data-i18n="guide.n5Desc">Ash and half-burnt plastic wash straight into the Narmada with the first monsoon shower.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Digital Narmada Pledge Wall -->
+    <section class="section section-pledge" id="pledge">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-i18n="pledge.eyebrow">Digital Narmada Pledge</span>
+          <h2 class="section-title" data-i18n="pledge.title">Become a Jabalpur Narmada Rakshak</h2>
+          <p class="section-subtitle" data-i18n="pledge.subtitle">
+            Stand with thousands of fellow Jabalpurians. Sign the citizen pledge below to generate your official digital certificate and add your name to the wall.
+          </p>
+        </div>
+
+        <div class="pledge-layout">
+          <!-- Left: Form -->
+          <div class="pledge-form-card" data-reveal>
+            <div class="pledge-live-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span><strong id="pledge-wall-count">12,400</strong> <span data-i18n="pledge.signedSoFar">citizens have pledged so far</span></span>
+            </div>
+
+            <blockquote class="pledge-oath-box">
+              <p id="pledge-oath-text" data-i18n="pledge.oathText">
+                “I pledge to protect Maa Narmada — Jabalpur's sacred lifeline. I will keep our ghats free of single-use plastics, use eco-friendly worship materials, dispose of offerings responsibly, and inspire my family and neighborhood to keep her waters pure.”
+              </p>
+            </blockquote>
+
+            <form id="pledge-form" class="pledge-form" novalidate>
+              <div class="form-group">
+                <label for="pledge-name" data-i18n="pledge.nameLabel">Your Full Name</label>
+                <input
+                  type="text"
+                  id="pledge-name"
+                  name="name"
+                  placeholder="e.g., Aarav Tiwari"
+                  required
+                  maxlength="50"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="pledge-locality" data-i18n="pledge.localityLabel">Jabalpur Locality / Neighborhood</label>
+                <select id="pledge-locality" name="locality" required>
+                  <option value="" disabled selected data-i18n="pledge.localityPlaceholder">Select your Jabalpur locality</option>
+                  <option value="Napier Town">Napier Town</option>
+                  <option value="Vijay Nagar">Vijay Nagar</option>
+                  <option value="Wright Town">Wright Town</option>
+                  <option value="Sadar">Sadar</option>
+                  <option value="Rampur">Rampur</option>
+                  <option value="Adhartal">Adhartal</option>
+                  <option value="Ranjhi">Ranjhi</option>
+                  <option value="Civil Lines">Civil Lines</option>
+                  <option value="South Civil Lines">South Civil Lines</option>
+                  <option value="Garha">Garha</option>
+                  <option value="Ganganagar">Ganganagar</option>
+                  <option value="Lamti">Lamti</option>
+                  <option value="Sanjiwani Nagar">Sanjiwani Nagar</option>
+                  <option value="Shakti Nagar">Shakti Nagar</option>
+                  <option value="Dhanwantari Nagar">Dhanwantari Nagar</option>
+                  <option value="Gorakhpur">Gorakhpur</option>
+                  <option value="Gohalpur">Gohalpur</option>
+                  <option value="Karmeta">Karmeta</option>
+                  <option value="Khamaria">Khamaria</option>
+                  <option value="Gwarighat">Gwarighat</option>
+                  <option value="Madan Mahal">Madan Mahal</option>
+                  <option value="Polipathar">Polipathar</option>
+                  <option value="Bilhari">Bilhari</option>
+                  <option value="Tilhari">Tilhari</option>
+                  <option value="Pachpedi">Pachpedi</option>
+                  <option value="Suhagi">Suhagi</option>
+                  <option value="Damohnaka">Damohnaka</option>
+                  <option value="Gokalpur">Gokalpur</option>
+                  <option value="Bhedaghat">Bhedaghat</option>
+                  <option value="Barela">Barela</option>
+                  <option value="Panagar">Panagar</option>
+                  <option value="__other__" data-i18n="pledge.localityOtherOption">Other Jabalpur Address...</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="custom-locality-group" hidden>
+                <label for="pledge-custom-locality" data-i18n="pledge.customLocalityLabel">Enter Your Colony / Address in Jabalpur</label>
+                <input
+                  type="text"
+                  id="pledge-custom-locality"
+                  name="customLocality"
+                  placeholder="e.g., Shastri Nagar, Garha"
+                  maxlength="55"
+                />
+              </div>
+
+              <label class="checkbox-row" for="pledge-commit">
+                <input type="checkbox" id="pledge-commit" name="commit" required />
+                <span data-i18n="pledge.checkboxLabel">
+                  I solemnly commit to keeping Maa Narmada and Jabalpur's ghats plastic-free and pollution-free.
+                </span>
+              </label>
+
+              <p class="form-error" id="pledge-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <span data-i18n="pledge.submitBtn">Sign Pledge &amp; Generate Certificate</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Live Certificate Preview & Community Wall -->
+          <div class="pledge-certificate-column" data-reveal>
+            <div class="certificate-stage" id="certificate-stage">
+              <div class="certificate-card" id="certificate-card">
+                <div class="cert-border-inner">
+                  <div class="cert-top-row">
+                    <span class="cert-emblem" aria-hidden="true">
+                      <svg viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="#0F4C5C" stroke-width="1.5"/>
+                        <path d="M9 19C12 15.5 15 15.5 18 19C21 22.5 24 22.5 27 19C28.8 17 30 16.5 31 16.7" stroke="#2EC4B6" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M9 24.5C12 21 15 21 18 24.5C21 28 24 28 27 24.5C28.8 22.5 30 22 31 22.2" stroke="#0F4C5C" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="20" cy="11.5" r="2.2" fill="#E36414"/>
+                      </svg>
+                    </span>
+                    <div class="cert-org">
+                      <span class="cert-org-name">PROJECT NARMADA · JABALPUR</span>
+                      <span class="cert-id" id="cert-id">CERT #JBP-NR-12400</span>
+                    </div>
+                  </div>
+
+                  <p class="cert-kicker" data-i18n="cert.kicker">CERTIFICATE OF CITIZEN COMMITMENT</p>
+                  <h3 class="cert-heading" data-i18n="cert.heading">Jabalpur Narmada Rakshak</h3>
+                  <p class="cert-presented" data-i18n="cert.presented">Proudly awarded to</p>
+
+                  <div class="cert-recipient" id="cert-recipient">Your Name Here</div>
+                  <p class="cert-locality">
+                    <span data-i18n="cert.residentOf">Proud Resident of</span> <strong id="cert-locality">Jabalpur, MP</strong>
+                  </p>
+
+                  <p class="cert-body" data-i18n="cert.body">
+                    For pledging to safeguard Maa Narmada by refusing single-use plastics at ghats, practicing eco-friendly worship, and championing clean riverbanks across Jabalpur.
+                  </p>
+
+                  <div class="cert-footer">
+                    <div>
+                      <span class="cert-meta-label" data-i18n="cert.dateLabel">Date Pledged</span>
+                      <strong class="cert-meta-val" id="cert-date">Dec 08, 2026</strong>
+                    </div>
+                    <div class="cert-seal" aria-hidden="true">
+                      <span>MAA NARMADA</span>
+                      <strong>RAKSHAK</strong>
+                    </div>
+                    <div class="cert-sign">
+                      <span class="cert-meta-label" data-i18n="cert.movementLabel">Citizen Collective</span>
+                      <strong class="cert-meta-val">Narmada Seva · JBP</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="certificate-actions" id="certificate-actions">
+                <button type="button" class="btn btn-primary" id="download-cert-btn" disabled>
+                  <span data-i18n="cert.downloadBtn">Download Certificate (PNG)</span>
+                </button>
+                <button type="button" class="btn btn-outline-dark" id="share-cert-btn" disabled>
+                  <span data-i18n="cert.shareBtn">Share Pledge</span>
+                </button>
+              </div>
+              <p class="cert-helper-note" id="cert-helper-note" data-i18n="cert.helperDefault">
+                Fill in your name and Jabalpur locality on the left to unlock your personalized PNG certificate.
+              </p>
+            </div>
+
+            <!-- Recent Rakshaks Wall -->
+            <div class="rakshak-wall">
+              <div class="rakshak-wall-head">
+                <h4 data-i18n="pledge.wallTitle">Recent Narmada Rakshaks</h4>
+                <span class="rakshak-wall-sub" data-i18n="pledge.wallSub">Live Jabalpur Citizens</span>
+              </div>
+              <div class="rakshak-chips" id="rakshak-chips" aria-live="polite">
+                <span class="rakshak-chip"><strong>Ananya Verma</strong> · Vijay Nagar</span>
+                <span class="rakshak-chip"><strong>Rohan Dubey</strong> · Napier Town</span>
+                <span class="rakshak-chip"><strong>Meera Patel</strong> · Wright Town</span>
+                <span class="rakshak-chip"><strong>Siddharth Jain</strong> · Sadar</span>
+                <span class="rakshak-chip"><strong>Kavita Sharma</strong> · Rampur</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Upcoming Ghat Clean-Up Drives & Events -->
+    <section class="section section-drives" id="drives">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-i18n="drives.eyebrow">Ground Action</span>
+          <h2 class="section-title" data-i18n="drives.title">Upcoming Ghat Clean-Up Drives &amp; Events</h2>
+          <p class="section-subtitle" data-i18n="drives.subtitle">
+            Bring comfortable shoes and a reusable water bottle — gloves, biodegradable collection sacks, and morning refreshments are provided on-site.
+          </p>
+        </div>
+
+        <div class="drives-grid" id="drives-grid">
+          <!-- Drive 1 -->
+          <article class="drive-card" data-drive-id="gwarighat-sun" data-reveal>
+            <div class="drive-card-top">
+              <span class="drive-date-badge">Sun · Dec 13, 2026</span>
+              <span class="drive-slots-badge" data-slots="14"><strong>14</strong> <span data-i18n="drives.slotsLeft">slots left</span></span>
+            </div>
+            <h3 class="drive-title" data-i18n="drives.d1Title">Gwarighat Sunrise Shramdaan</h3>
+            <p class="drive-meta">
+              <span><strong>Time:</strong> Sunday, 6:30 AM – 9:00 AM</span>
+              <span><strong>Spot:</strong> Gwarighat Main Steps &amp; Aarti Courtyard</span>
+            </p>
+            <p class="drive-desc" data-i18n="drives.d1Desc">
+              Focus on removing trapped polythene from stone steps, sorting Nirmalya flower bins, and distributing cloth bags to morning devotees.
+            </p>
+            <div class="drive-tags">
+              <span>Gloves &amp; Sacks Provided</span>
+              <span>Family Friendly</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-full open-volunteer-modal"
+              data-drive="Gwarighat Main Steps (Sun, 6:30 AM)"
+              data-drive-id="gwarighat-sun"
+            >
+              <span data-i18n="drives.registerBtn">Register as Volunteer</span>
+            </button>
+          </article>
+
+          <!-- Drive 2 -->
+          <article class="drive-card" data-drive-id="bhedaghat-sat" data-reveal>
+            <div class="drive-card-top">
+              <span class="drive-date-badge">Sat · Dec 19, 2026</span>
+              <span class="drive-slots-badge" data-slots="9"><strong>9</strong> <span data-i18n="drives.slotsLeft">slots left</span></span>
+            </div>
+            <h3 class="drive-title" data-i18n="drives.d2Title">Bhedaghat Marble Gorge Plastic Sweep</h3>
+            <p class="drive-meta">
+              <span><strong>Time:</strong> Saturday, 7:00 AM – 9:30 AM</span>
+              <span><strong>Spot:</strong> Panchvati Ghat &amp; Dhuandhar Walkway</span>
+            </p>
+            <p class="drive-desc" data-i18n="drives.d2Desc">
+              Clearing tourist snack wrappers and bottles from marble crevices before the winter holiday crowd peaks.
+            </p>
+            <div class="drive-tags">
+              <span>Youth &amp; College Squads</span>
+              <span>Eco-Audit</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-full open-volunteer-modal"
+              data-drive="Bhedaghat & Dhuandhar (Sat, 7:00 AM)"
+              data-drive-id="bhedaghat-sat"
+            >
+              <span data-i18n="drives.registerBtn">Register as Volunteer</span>
+            </button>
+          </article>
+
+          <!-- Drive 3 -->
+          <article class="drive-card" data-drive-id="tilwara-sun" data-reveal>
+            <div class="drive-card-top">
+              <span class="drive-date-badge">Sun · Dec 20, 2026</span>
+              <span class="drive-slots-badge" data-slots="18"><strong>18</strong> <span data-i18n="drives.slotsLeft">slots left</span></span>
+            </div>
+            <h3 class="drive-title" data-i18n="drives.d3Title">Tilwara &amp; Lamhetaghat Bank Restoration</h3>
+            <p class="drive-meta">
+              <span><strong>Time:</strong> Sunday, 6:30 AM – 9:00 AM</span>
+              <span><strong>Spot:</strong> Tilwara Ghat Old Steps &amp; Gandhi Memorial Bank</span>
+            </p>
+            <p class="drive-desc" data-i18n="drives.d3Desc">
+              Joint cleanup of picnic litter and installation of bamboo awareness signboards along the heritage riverbank.
+            </p>
+            <div class="drive-tags">
+              <span>Sapling Care</span>
+              <span>Community Breakfast</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-full open-volunteer-modal"
+              data-drive="Tilwara Ghat (Sun, 6:30 AM)"
+              data-drive-id="tilwara-sun"
+            >
+              <span data-i18n="drives.registerBtn">Register as Volunteer</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.5" opacity="0.3" />
+                <path d="M7 18.5C10.5 14.5 14.5 14.5 18 18.5C21.5 22.5 25.5 22.5 29 18.5C30.8 16.5 32.1 16 33.5 16.2" stroke="#2EC4B6" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M6.5 24.5C10 20.5 14 20.5 17.5 24.5C21 28.5 25 28.5 28.5 24.5C30.4 22.4 31.8 21.8 33.5 22.1" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="20" cy="11" r="2.2" fill="#E36414" />
+              </svg>
+            </span>
+            <span>Project Narmada – Jabalpur's Lifeline</span>
+          </div>
+          <p class="footer-mission" data-i18n="footer.mission">
+            Our mission is to awaken civic pride and river stewardship across every ward of Jabalpur—protecting Maa Narmada from plastics, worship waste, and untreated runoff through citizen action.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.helplineTitle">Jabalpur River Dumping Helplines</h4>
+          <ul class="helpline-list">
+            <li>
+              <span>JMC Swachh &amp; Civic Helpline:</span>
+              <strong>1969 / 155304</strong>
+            </li>
+            <li>
+              <span>Jabalpur Smart City Citizen Desk:</span>
+              <strong>0761-2620477</strong>
+            </li>
+            <li>
+              <span>MPPCB River Pollution Alert:</span>
+              <strong>0761-2678062</strong>
+            </li>
+          </ul>
+          <p class="helpline-note" data-i18n="footer.helplineNote">
+            Spot illegal waste dumping or drain discharge near a ghat? Snap a geotagged photo and report immediately.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.linksTitle">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#crisis" data-i18n="nav.crisis">The Crisis</a></li>
+            <li><a href="#ghats" data-i18n="nav.ghats">Jabalpur Ghats</a></li>
+            <li><a href="#action-guide" data-i18n="nav.help">How You Can Help</a></li>
+            <li><a href="#pledge" data-i18n="nav.pledge">Take the Pledge</a></li>
+            <li><a href="#drives" data-i18n="nav.drives">Upcoming Drives</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.love">Made with love for Jabalpur &amp; Maa Narmada</p>
+        <p class="footer-copy">© 2026 Project Narmada · Citizen Initiative, Jabalpur (MP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Volunteer Registration Modal -->
+  <div class="modal-backdrop" id="volunteer-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close registration modal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div id="volunteer-form-view">
+        <span class="modal-eyebrow" data-i18n="modal.eyebrow">Weekend Ghat Shramdaan</span>
+        <h3 class="modal-title" id="modal-title" data-i18n="modal.title">Register as a Ghat Volunteer</h3>
+        <p class="modal-subtitle" data-i18n="modal.subtitle">
+          Join fellow Jabalpur citizens this weekend. We provide reusable gloves, jute collection bags, and drinking water.
+        </p>
+
+        <form id="volunteer-form" class="volunteer-form" novalidate>
+          <div class="form-group">
+            <label for="vol-name" data-i18n="modal.nameLabel">Full Name</label>
+            <input type="text" id="vol-name" required placeholder="e.g., Priya Mishra" maxlength="50" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vol-phone" data-i18n="modal.phoneLabel">WhatsApp / Mobile Number</label>
+              <input type="tel" id="vol-phone" required placeholder="10-digit number" pattern="[0-9+\-\s]{10,15}" />
+            </div>
+            <div class="form-group">
+              <label for="vol-locality" data-i18n="modal.localityLabel">Locality</label>
+              <input type="text" id="vol-locality" required placeholder="e.g., Wright Town" maxlength="40" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vol-drive" data-i18n="modal.driveLabel">Select Clean-Up Drive</label>
+            <select id="vol-drive" required>
+              <option value="Gwarighat Main Steps (Sun, 6:30 AM)" data-drive-id="gwarighat-sun">Gwarighat Main Steps — Sun, Dec 13 (6:30 AM)</option>
+              <option value="Bhedaghat & Dhuandhar (Sat, 7:00 AM)" data-drive-id="bhedaghat-sat">Bhedaghat &amp; Dhuandhar — Sat, Dec 19 (7:00 AM)</option>
+              <option value="Tilwara Ghat (Sun, 6:30 AM)" data-drive-id="tilwara-sun">Tilwara Ghat — Sun, Dec 20 (6:30 AM)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="vol-group" data-i18n="modal.groupLabel">Joining As</label>
+            <select id="vol-group">
+              <option value="Individual Citizen">Individual Citizen</option>
+              <option value="Student / College Youth Group">Student / College Youth Group</option>
+              <option value="Family (2–4 members)">Family (2–4 members)</option>
+              <option value="Neighborhood / RWA Team">Neighborhood / RWA Team</option>
+            </select>
+          </div>
+
+          <p class="form-error" id="volunteer-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <span data-i18n="modal.submitBtn">Confirm Volunteer Registration</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="volunteer-success-view" class="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#2EC4B6" fill-opacity="0.18"/>
+            <path d="M14 24.5L20.5 31L34 17.5" stroke="#0F4C5C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="modal-title" data-i18n="modal.successTitle">You’re Registered, Narmada Rakshak!</h3>
+        <p class="modal-subtitle" id="volunteer-success-summary">
+          Thank you for stepping up for Jabalpur. Your slot has been reserved.
+        </p>
+        <div class="volunteer-pass" id="volunteer-pass"></div>
+        <button type="button" class="btn btn-primary btn-full" id="modal-done-btn">
+          <span data-i18n="modal.doneBtn">Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Offscreen Canvas for high-res Certificate PNG export -->
+  <canvas id="cert-canvas" width="1400" height="960" hidden></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
